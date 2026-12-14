@@ -64,6 +64,7 @@ h1,h2,h3,.steps b{font-feature-settings:"palt";letter-spacing:.03em}
 .card .hd{font-weight:600;color:var(--ink);margin:0 0 6px}
 .card p{margin:0;text-wrap:pretty;line-break:strict}
 .nw{white-space:nowrap}
+.lead,.card p,.steps p,.svnote p,ul.plain li,.tl dd,.contact p{word-break:auto-phrase;line-break:strict}
 .card .en{margin:0}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0;position:relative}
 .steps li{position:relative;padding-top:30px}
@@ -74,7 +75,11 @@ h1,h2,h3,.steps b{font-feature-settings:"palt";letter-spacing:.03em}
 .steps .nm{display:block;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px}
 .steps .ds{margin-top:4px;font-size:14px;line-height:1.5}
 .steps p{margin:0;font-size:14px;line-height:1.65;color:var(--sub)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:stretch}
+.two>div{display:flex;flex-direction:column}
+.two ul.plain,.two .tl{flex:1 1 auto}
+ul.plain{display:flex;flex-direction:column}ul.plain li{flex:1 1 auto}
+.tl{align-content:stretch}.tl dt:last-of-type,.tl dd:last-of-type{border-bottom:1px solid var(--line)}
 ul.plain{list-style:none;margin:0;padding:0}
 ul.plain li{padding:14px 0;border-bottom:1px solid var(--line)}
 ul.plain li:first-child{border-top:1px solid var(--line)}
@@ -93,7 +98,7 @@ footer{padding-block:28px;font-size:14px;color:var(--sub)}
 footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:860px){.hero .w,.two,.contact{grid-template-columns:minmax(0,1fr)}.map{max-width:420px;margin:0 auto}.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1023px){.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{padding:0 0 22px 30px}.steps li::before{top:7px}.steps li::after{top:22px;left:5px;right:auto;width:2px;height:calc(100% - 18px)}.steps .nm,.steps p{max-width:40em}}
-@media(max-width:600px){nav{font-size:13px;gap:0 14px}header .w{row-gap:0;padding-block:6px}.map{max-width:220px;margin-top:8px}.tl{grid-template-columns:minmax(0,1fr)}.tl dt{padding-bottom:0}.tl dd{border-top:0;padding-top:2px}}
+@media(max-width:600px){nav{font-size:13px;gap:0 14px}header .w{row-gap:0;padding-block:6px}.map{max-width:220px;margin-top:8px}.tl{grid-template-columns:minmax(0,1fr)}.tl dt{padding-bottom:0}.tl dd{border-top:0;padding-top:2px}.tl dt:last-of-type{border-bottom:0}}
 </style>
 </head>
 <body>
@@ -110,7 +115,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <p class="who">Rowan White｜英語ネイティブ翻訳者・大阪</p>
 <h1>伝わる英語で、<br>日本企業の発信を支えます。</h1>
 <p class="en h1en" lang="en">English that gets your message across, for Japanese companies.</p>
-<p class="lead">ビジネス文書や企業コミュニケーション、統合報告書・サステナビリティ報告書・IR資料、科学・技術文書の和文英訳と英文校閲を、2008年から手がけています。一つひとつ丁寧に確認し、高品質な英文をお届けします。</p>
+<p class="lead">ビジネス文書や企業コミュニケーション、統合報告書・サステナビリティ報告書・IR資料、科学・技術文書の和文英訳と英文校閲を、2008年から手がけています。一つひとつ丁寧に確認し、高品質な英文を<span class="nw">お届けします。</span></p>
 <p class="en" lang="en">Japanese-to-English translation and editing since 2008, covering business and corporate communications; integrated, sustainability and IR reports; and scientific and technical documents.</p>
 <a class="btn" href="#contact">ご相談・お見積り</a>
 </div>
@@ -165,7 +170,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div>
 </div>
 <div class="svnote">
-<p>AIツールは適切な場合に限り活用し、迅速かつ正確な翻訳につなげています。機密保持には万全を期しています。既存英文のネイティブチェックや、AI翻訳のポストエディットも承ります。</p>
+<p>AIツールは適切な場合に限り活用し、迅速かつ正確な翻訳につなげています。機密保持には万全を期しています。既存英文のネイティブチェックや、AI翻訳のポストエディットも<span class="nw">承ります。</span></p>
 <p class="en" lang="en">AI tools are used only where appropriate, to support fast, accurate translation. Client confidentiality is strictly respected. Native checks of existing English and post-editing of AI translation are also available.</p>
 </div>
 </div></section>
@@ -174,11 +179,11 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <h2>仕事の進め方</h2>
 <p class="en" lang="en">The process</p>
 <ol class="steps">
-<li><b>原文の確認</b><span class="en nm" lang="en">Source check</span><p>原文を読み込み、不整合や不明な点を確認します。</p><p class="en ds" lang="en">Checking the source for inconsistencies and unclear points.</p></li>
-<li><b>用語の統一</b><span class="en nm" lang="en">Glossary and terminology</span><p>必要に応じて用語集を作り、用語を統一します。</p><p class="en ds" lang="en">Building a glossary where useful and keeping terms consistent.</p></li>
-<li><b>翻訳</b><span class="en nm" lang="en">Translation</span><p>原文と一文ずつ照合しながら翻訳します。</p><p class="en ds" lang="en">Translation, with every sentence checked against the source.</p></li>
-<li><b>確認事項のご相談</b><span class="en nm" lang="en">Client queries</span><p>不明点は質問リストにまとめ、ご担当者様と確認します。</p><p class="en ds" lang="en">Collecting questions in one list and confirming them with the client.</p></li>
-<li><b>最終レビュー</b><span class="en nm" lang="en">Final review</span><p>全体を読み直し、公開できる英文に仕上げます。</p><p class="en ds" lang="en">Rereading the whole text so it is ready to publish.</p></li>
+<li><b>原文の確認</b><span class="en nm" lang="en">Source check</span><p><span class="nw">原文を</span><wbr><span class="nw">読み込み、</span><wbr><span class="nw">不整合や</span><wbr><span class="nw">不明な点を</span><wbr><span class="nw">確認します。</span></p><p class="en ds" lang="en">Checking the source for inconsistencies and unclear points.</p></li>
+<li><b>用語の統一</b><span class="en nm" lang="en">Glossary and terminology</span><p><span class="nw">必要に応じて</span><wbr><span class="nw">用語集を作り、</span><wbr><span class="nw">用語を</span><wbr><span class="nw">統一します。</span></p><p class="en ds" lang="en">Building a glossary where useful and keeping terms consistent.</p></li>
+<li><b>翻訳</b><span class="en nm" lang="en">Translation</span><p><span class="nw">原文と</span><wbr><span class="nw">一文ずつ</span><wbr><span class="nw">照合しながら</span><wbr><span class="nw">翻訳します。</span></p><p class="en ds" lang="en">Translation, with every sentence checked against the source.</p></li>
+<li><b>確認事項のご相談</b><span class="en nm" lang="en">Client queries</span><p><span class="nw">不明点は</span><wbr><span class="nw">質問リストに</span><wbr><span class="nw">まとめ、</span><wbr><span class="nw">ご担当者様と</span><wbr><span class="nw">確認します。</span></p><p class="en ds" lang="en">Collecting questions in one list and confirming them with the client.</p></li>
+<li><b>最終レビュー</b><span class="en nm" lang="en">Final review</span><p><span class="nw">全体を</span><wbr><span class="nw">読み直し、</span><wbr><span class="nw">公開できる</span><wbr><span class="nw">英文に</span><wbr><span class="nw">仕上げます。</span></p><p class="en ds" lang="en">Rereading the whole text so it is ready to publish.</p></li>
 </ol>
 </div></section>
 
@@ -187,21 +192,21 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <h2>主な実績</h2>
 <p class="en" lang="en">Recent work (client names withheld)</p>
 <ul class="plain">
-<li>日本企業のビジネス文書・企業コミュニケーション資料<span class="en" lang="en">Business documents and corporate communications for Japanese companies</span></li>
-<li>上場企業の統合報告書（製造、製薬、エネルギーなど幅広い業種、継続案件）<span class="en" lang="en">Ongoing integrated reports for listed Japanese companies across sectors</span></li>
-<li>大手シンクタンクの調査レポート（継続案件）<span class="en" lang="en">Ongoing research reports for a major Japanese think tank</span></li>
-<li>大手飲料メーカーのサステナビリティ・コミュニケーション<span class="en" lang="en">Sustainability communications for a major Japanese beverage company</span></li>
-<li>上場企業、大学、研究機関、シンクタンク、コミュニケーション会社との取引<span class="en" lang="en">Clients include listed companies, universities, research institutions, think tanks and communications agencies</span></li>
+<li>日本企業のビジネス文書・<span class="nw">企業コミュニケーション資料</span><span class="en" lang="en">Business documents and corporate communications for Japanese companies</span></li>
+<li>上場企業の統合報告書（製造、製薬、エネルギーなど幅広い業種、<span class="nw">継続案件）</span><span class="en" lang="en">Ongoing integrated reports for listed Japanese companies across sectors</span></li>
+<li>大手シンクタンクの調査レポート<span class="nw">（継続案件）</span><span class="en" lang="en">Ongoing research reports for a major Japanese think tank</span></li>
+<li>大手飲料メーカーの<span class="nw">サステナビリティ・</span><wbr><span class="nw">コミュニケーション</span><span class="en" lang="en">Sustainability communications for a major Japanese beverage company</span></li>
+<li>上場企業、大学、研究機関、シンクタンク、<span class="nw">コミュニケーション会社</span>との<span class="nw">取引</span><span class="en" lang="en">Clients include listed companies, universities, research institutions, think tanks and communications agencies</span></li>
 </ul>
 </div>
 <div>
 <h2>経歴</h2>
 <p class="en" lang="en">Background</p>
 <dl class="tl">
-<dt>2008–</dt><dd>フリーランス和英翻訳者・英文エディター<span class="en" lang="en">Freelance Japanese-to-English translator and editor</span></dd>
-<dt>2017–2020</dt><dd>国際ニュースサイト ExplorersWeb のオーナー兼運営責任者（完全オンラインの分散型チーム9名を統括）<span class="en" lang="en">Owner and operator of ExplorersWeb, an international news site, leading a fully online, distributed 9-person team</span></dd>
-<dt>2006–2008</dt><dd>国内メーカーの営業技術職（海外顧客対応、技術翻訳）<span class="en" lang="en">Sales engineer at a Japanese manufacturer, handling overseas customers and technical translation</span></dd>
-<dt>学歴・資格</dt><dd>サセックス大学 物理学・天体物理学修士（MPhys）、日本語能力試験 N1<span class="en" lang="en">MPhys Physics and Astrophysics, University of Sussex; JLPT N1</span></dd>
+<dt>2008–</dt><dd>フリーランス<span class="nw">和英翻訳者</span>・<span class="nw">英文エディター</span><span class="en" lang="en">Freelance Japanese-to-English translator and editor</span></dd>
+<dt>2017–2020</dt><dd>国際ニュースサイト ExplorersWeb のオーナー兼運営責任者（完全オンラインの<span class="nw">分散型チーム9名を統括）</span><span class="en" lang="en">Owner and operator of ExplorersWeb, an international news site, leading a fully online, distributed 9-person team</span></dd>
+<dt>2006–2008</dt><dd>国内メーカーの営業技術職（海外顧客対応、<span class="nw">技術翻訳）</span><span class="en" lang="en">Sales engineer at a Japanese manufacturer, handling overseas customers and technical translation</span></dd>
+<dt>学歴・資格</dt><dd>サセックス大学 物理学・天体物理学修士（MPhys）、<span class="nw">日本語能力試験 N1</span><span class="en" lang="en">MPhys Physics and Astrophysics, University of Sussex; JLPT N1</span></dd>
 </dl>
 </div>
 </div></section>
@@ -210,7 +215,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div>
 <h2>お問い合わせ</h2>
 <p class="en" lang="en">Contact</p>
-<p>お問い合わせはすべてメールにてお願いいたします。</p>
+<p>お問い合わせはすべてメールにて<span class="nw">お願いいたします。</span></p>
 <p class="en" lang="en">For all inquiries, please get in touch by email.</p>
 </div>
 <div class="cl">
