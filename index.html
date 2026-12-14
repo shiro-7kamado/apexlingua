@@ -68,6 +68,7 @@ h1,h2,h3,.steps b{font-feature-settings:"palt";letter-spacing:.03em}
 .card .en{margin:0}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0;position:relative}
 .steps li{position:relative;padding-top:30px}
+@media(min-width:1024px){.steps{row-gap:0}.steps li{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}}
 .steps li::before{content:"";position:absolute;top:6px;left:0;width:12px;height:12px;border-radius:50%;background:var(--acc)}
 .steps li::after{content:"";position:absolute;top:11px;left:18px;right:-14px;height:2px;background:var(--line)}
 .steps li:last-child::after{display:none}
